@@ -1,0 +1,29 @@
+{
+  "grammars": [
+    {
+      "name": "eon",
+      "camelcase": "Eon",
+      "scope": "source.eon",
+      "path": ".",
+      "file-types": [
+        "eon"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT OR Apache-2.0",
+    "description": "Tree-sitter grammar for Eon config files",
+    "links": {
+      "repository": "https://github.com/emilk/eon"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

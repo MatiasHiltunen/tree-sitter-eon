@@ -1,0 +1,163 @@
+==================
+simple map
+==================
+
+name: "Eon"
+enabled: true
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (string))
+    (pair
+      key: (identifier)
+      value: (identifier))))
+
+==================
+nested value
+==================
+
+root: {
+  child: [1, 2, 3]
+}
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (map
+        (pair
+          key: (identifier)
+          value: (list
+            (list_item
+              (number))
+            (list_item
+              (number))
+            (list_item
+              (number))))))))
+
+==================
+top-level stream
+==================
+
+1
+2
+3
+
+---
+
+(source_file
+  (document_stream
+    (list_item
+      (number))
+    (list_item
+      (number))
+    (list_item
+      (number))))
+
+==================
+variant and special numbers
+==================
+
+color: "Rgb"(255, 0, 0)
+limit: +inf
+missing: +nan
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (variant
+        name: (string)
+        (list_item
+          (number))
+        (list_item
+          (number))
+        (list_item
+          (number))))
+    (pair
+      key: (identifier)
+      value: (number))
+    (pair
+      key: (identifier)
+      value: (number))))
+
+==================
+multiline strings
+==================
+
+basic: """
+line1
+line2
+"""
+literal: '''
+lineA
+lineB
+'''
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (string))
+    (pair
+      key: (identifier)
+      value: (string))))
+
+==================
+arbitrary map keys
+==================
+
+any_map: {
+  42: "integer key"
+  []: "list key"
+}
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (map
+        (pair
+          key: (number)
+          value: (string))
+        (pair
+          key: (list)
+          value: (string))))))
+
+==================
+special number sign rules
+==================
+
+good_inf: +inf
+good_nan: +nan
+bad_inf: inf
+bad_nan: nan
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (number))
+    (pair
+      key: (identifier)
+      value: (number))
+    (pair
+      key: (identifier)
+      value: (identifier))
+    (pair
+      key: (identifier)
+      value: (identifier))))

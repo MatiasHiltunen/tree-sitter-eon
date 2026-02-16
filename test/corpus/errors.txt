@@ -1,0 +1,35 @@
+==================
+missing close bracket
+==================
+
+a: [1, 2
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (list
+        (list_item
+          (number))
+        (list_item
+          (number))
+        (MISSING "]")))))
+
+==================
+missing colon in nested map
+==================
+
+a: { b 1 }
+
+---
+
+(source_file
+  (document_map
+    (pair
+      key: (identifier)
+      value: (map
+        (ERROR
+          (identifier)
+          (number))))))
